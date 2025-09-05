@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Menu — Harvest Table</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=400&auto=format&fit=crop" style="width:48px;height:48px;object-fit:cover"></div>
+        <div><h1>Harvest Table</h1><div style="font-size:12px;color:var(--muted)">Menu</div></div>
+      </div>
+      <div class="nav">
+        <a class="btn ghost small" href="index.html">Home</a>
+        <a class="btn ghost small" href="loyalty.html">Loyalty</a>
+        <a class="btn ghost small" href="vip.html">VIP</a>
+        <button class="btn small" id="connectWalletBtn">Connect Wallet</button>
+        <button class="btn ghost small" id="modeToggle">Toggle Mode</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card" style="padding-bottom:6px">
+          <h2>Menu</h2>
+          <p class="lead">Select dishes and checkout. Use Demo Mode for an offline experience or connect MetaMask for real-mode signatures.</p>
+          <div id="menuList" class="menu-list" style="margin-top:12px"></div>
+        </div>
+        <aside style="width:360px">
+          <div id="cartArea"></div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">Demo site • Harvest Table</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

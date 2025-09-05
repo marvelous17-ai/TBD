@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loyalty — Harvest Table</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand"><div class="logo"><img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=400&auto=format&fit=crop" style="width:48px;height:48px;object-fit:cover"></div><div><h1>Harvest Table</h1><div style="font-size:12px;color:var(--muted)">Loyalty</div></div></div>
+      <div class="nav">
+        <a class="btn ghost small" href="index.html">Home</a>
+        <a class="btn ghost small" href="menu.html">Menu</a>
+        <button class="btn small" id="connectWalletBtn">Connect Wallet</button>
+        <button class="btn ghost small" id="modeToggle">Toggle Mode</button>
+      </div>
+    </header>
+
+    <main>
+      <section style="margin-top:18px">
+        <div class="row">
+          <div class="col">
+            <div class="card">
+              <h3>Your Loyalty</h3>
+              <div style="color:var(--muted);margin-bottom:12px">Claim a membership and later mint to a wallet (optional).</div>
+              <input id="emailClaim" class="input" placeholder="Email to receive loyalty (demo)"/>
+              <div style="margin-top:10px">
+                <button class="btn" onclick="claimLoyalty(document.getElementById('emailClaim').value)">Claim Membership</button>
+                <button class="btn ghost" onclick="mintLoyaltyOnChain()">Mint on-chain (Real Mode)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:12px" id="loyaltyList"></div>
+          </div>
+
+          <aside style="width:320px">
+            <div class="card">
+              <h3>Why this helps</h3>
+              <p class="lead">Loyalty NFTs can be collectible membership badges that unlock perks; tokenization encourages sharing and retention.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">Demo site • Harvest Table</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

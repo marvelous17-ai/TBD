@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Harvest Table — Demo Restaurant (Web3)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- ethers + qrcode CDN (optional MetaMask/testnet and QR generation) -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers/dist/ethers.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">
+          <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=400&auto=format&fit=crop" alt="logo" style="width:48px;height:48px;object-fit:cover">
+        </div>
+        <div><h1>Harvest Table</h1><div style="font-size:12px;color:var(--muted)">Local flavors • Transparent sourcing</div></div>
+      </div>
+      <div class="nav">
+        <a class="btn ghost small" href="menu.html">Menu</a>
+        <a class="btn ghost small" href="loyalty.html">Loyalty</a>
+        <a class="btn ghost small" href="vip.html">VIP</a>
+        <a class="btn ghost small" href="passport.html">Product Passport</a>
+        <button class="btn small" id="connectWalletBtn">Connect Wallet</button>
+        <button class="btn ghost small" id="modeToggle" onclick="setModeReal(!isRealMode())">Toggle Mode</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-card">
+          <h2>Farm-to-table dining, now demo-ready with Web3 features</h2>
+          <p class="lead">Loyalty NFT rewards, token-gated VIP offers, crypto checkout and verifiable product passports — all shown in this offline-friendly demo.</p>
+          <div style="display:flex;gap:10px">
+            <a href="menu.html" class="btn">View Menu</a>
+            <a href="loyalty.html" class="btn ghost">Loyalty Dashboard</a>
+            <button class="btn ghost" onclick="adminAuth()">Admin</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3 class="lead" style="color:var(--accent)">Quick demo controls</h3>
+          <div style="display:flex;gap:8px;margin-bottom:8px">
+            <div style="flex:1"><strong>Mode:</strong> <span class="mode-indicator">Demo Mode</span></div>
+            <div style="flex:1"><strong>Wallet:</strong> <span class="wallet-addr">Not connected</span></div>
+          </div>
+          <div id="featured" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <section style="margin-top:22px">
+        <div class="grid">
+          <div class="card">
+            <h3>Transparent sourcing</h3>
+            <p class="lead">Scan QR on your takeout box to see provenance and SHA-256 proofs of events.</p>
+          </div>
+          <div class="card">
+            <h3>VIP & loyalty</h3>
+            <p class="lead">Mint membership NFTs for top customers (demo flow included).</p>
+          </div>
+          <div class="card">
+            <h3>Crypto checkout</h3>
+            <p class="lead">Optional signature-based payments or testnet transfers via MetaMask.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Demo site • <span style="color:var(--muted)">Not for production</span></div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
